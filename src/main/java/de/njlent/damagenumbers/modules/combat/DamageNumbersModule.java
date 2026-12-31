@@ -13,6 +13,7 @@ import meteordevelopment.meteorclient.utils.render.color.Color;
 import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import meteordevelopment.orbit.EventHandler;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
@@ -37,6 +38,13 @@ public class DamageNumbersModule extends Module {
     private final Setting<Boolean> textFeedback = sgGeneral.add(new BoolSetting.Builder()
         .name("text-feedback")
         .description("Prints damage numbers to Meteor chat feedback.")
+        .defaultValue(false)
+        .build()
+    );
+
+    private final Setting<Boolean> wallOcclusion = sgGeneral.add(new BoolSetting.Builder()
+        .name("wall-occlusion")
+        .description("Hides damage numbers that are behind walls.")
         .defaultValue(false)
         .build()
     );
@@ -156,15 +164,23 @@ public class DamageNumbersModule extends Module {
         if (!isActive()) return;
 
         Minecraft client = Minecraft.getInstance();
+        if (client.level == null) return;
+
+        Camera camera = context.gameRenderer().mainCamera();
         float tickDelta = client.getDeltaTracker().getGameTimeDeltaPartialTick(false);
-        particles.forEach(particle -> particle.render(
-            client.font,
-            context.poseStack(),
-            context.submitNodeCollector(),
-            context.gameRenderer().mainCamera(),
-            context.levelState().cameraRenderState,
-            tickDelta
-        ));
+        for (TextParticle particle : particles) {
+            if (wallOcclusion.get() && particle.isBehindWall(client.level, camera.position(), tickDelta)) continue;
+
+            particle.render(
+                client.font,
+                context.poseStack(),
+                context.submitNodeCollector(),
+                camera,
+                context.levelState().cameraRenderState,
+                context.gameRenderer().useImprovedTransparency(),
+                tickDelta
+            );
+        }
     }
 
     private String formatDamage(float damage) {

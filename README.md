@@ -31,6 +31,7 @@ Adds a Combat module named `damage-numbers` that shows floating damage text when
 
 - `show-player-damage`: show damage numbers for damage taken by you.
 - `text-feedback`: print damage values to Meteor chat feedback.
+- `wall-occlusion`: hide numbers that are behind walls. Off by default.
 - `display-ticks`: how long each number stays visible.
 - `custom-colors`: use configured damage colors instead of white.
 - `small-color`, `medium-color`, `large-color`, `critical-color`: color ramp matching the original mod behavior.
