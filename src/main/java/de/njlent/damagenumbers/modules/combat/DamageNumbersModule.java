@@ -12,7 +12,7 @@ import meteordevelopment.meteorclient.systems.modules.Module;
 import meteordevelopment.meteorclient.utils.render.color.Color;
 import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 import meteordevelopment.orbit.EventHandler;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
@@ -107,7 +107,7 @@ public class DamageNumbersModule extends Module {
         if (instance != null) instance.handleEntityHealthChange(entity, oldHealth, newHealth);
     }
 
-    public static void renderParticles(LevelRenderContext context) {
+    public static void renderParticles(LevelSubmitContext context) {
         if (instance != null) instance.render(context);
     }
 
@@ -152,7 +152,7 @@ public class DamageNumbersModule extends Module {
         }
     }
 
-    private void render(LevelRenderContext context) {
+    private void render(LevelSubmitContext context) {
         if (!isActive()) return;
 
         Minecraft client = Minecraft.getInstance();

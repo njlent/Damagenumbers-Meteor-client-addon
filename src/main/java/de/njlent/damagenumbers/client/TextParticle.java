@@ -61,7 +61,7 @@ public final class TextParticle {
 
         poseStack.pushPose();
         poseStack.translate(renderPos.x, renderPos.y, renderPos.z);
-        poseStack.mulPose(cameraRenderState.orientation);
+        poseStack.rotate(cameraRenderState.orientation);
         poseStack.scale(0.025F, -0.025F, 0.025F);
 
         submitNodeCollector.submitText(
