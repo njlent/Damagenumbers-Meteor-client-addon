@@ -168,8 +168,9 @@ public class DamageNumbersModule extends Module {
     }
 
     private String formatDamage(float damage) {
+        // Some languages use a decimal comma, so don't look for ".0"
         String text = String.format("%.1f", damage);
-        return text.endsWith(".0") ? text.substring(0, text.length() - 2) : text;
+        return text.endsWith("0") ? text.substring(0, text.length() - 2) : text;
     }
 
     private int getColor(float damage) {
